@@ -54,6 +54,7 @@ export class UserManager {
     const user2 = this.users.find((x) => x.socket.id === this.queue.pop());
     if (!user1 || !user2) return;
     const room = this.roomManager.createRoom(user1, user2);
+    this.clearQueue();
   }
 
   initHandler(socket: Socket) {
